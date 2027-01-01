@@ -49,14 +49,14 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Update Changelog
-        uses: stefanzweifel/changelog-updater-action@f7c43fed0c8760b25199be6eae5c28fc22830ec6  # v1.13.3
+        uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba  # v1.13.4
         with:
           release-notes: ${{ steps.notes.outputs.body }}
           latest-version: Version ${{ inputs.version }}
           path-to-changelog: CHANGES.md
 
       - name: Propose updated changelog
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77  # v8
         with:
           add-paths: CHANGES.md
           base: main
